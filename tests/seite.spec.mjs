@@ -47,6 +47,13 @@ test("Kinderarzt blendet Altersmaße aus", async ({ page }) => {
   await expect(page.locator("input[name=mass][value=dichte]")).toBeChecked();
   await expect(page.locator("#erklaerung")).toContainText("Kinderärztin");
 });
+test("Keine Altersangaben bei weniger als zehn Ärzten", async ({ page }) => {
+  await offen(page, "#kreis-09472");
+  await page.locator("input[name=gruppe][value=ka]").check({ force: true });
+  await expect(page.locator("#koepfe")).toBeHidden();
+  await expect(page.locator("#alter-text")).not.toContainText("65");
+  await expect(page.locator("#ausblick-text")).toContainText("In Deutschland");
+});
 test("Regler: alle ersetzt ergibt den heutigen Wert", async ({ page }) => {
   await offen(page, "#kreis-05958");
   await page.locator("#nachfolge").fill("10");

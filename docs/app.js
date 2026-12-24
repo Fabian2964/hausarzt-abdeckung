@@ -18,6 +18,8 @@ let ort = null, treffer = [], aktiv = -1;
 const wahl = name => document.querySelector(`input[name=${name}]:checked`).value;
 const imKreis = name => /^(Region|Städteregion) /.test(name) ? `in der ${name}` : /kreis\b|^Regionalverband/i.test(name) ? `im ${name.replace(/scher Kreis/, "schen Kreis")}` : `in ${name}`;
 const HELLER = { dichte: "knapper", alter: "mehr Ältere", trend: "größer der Rückgang" };
+// Bei weniger als zehn Ärzten sagen Anteile nichts aus und könnten einzelne Personen zeigen.
+const zuKlein = (k, g) => k[g].d * k.ew / 1e5 < 9.5;
 const kreis = () => ort && daten.kreise[ort.k];
 const wertText = (k, g, mass) => mass === "dichte" ? teiler(k[g].d) : mass === "alter" ? `${zahl(k[g].u)} %` : trend(k[g]) === null ? "kein Vergleich" : prozent(Math.round(trend(k[g])));
 
@@ -140,7 +142,8 @@ function zeigeOrt(g, k) {
   $("verlauf-text").textContent = `Einwohner je ${WORT[g].kurz}. Steigt die Linie, wird es knapper. Grau: Deutschland.`;
   zeichneVerlauf(g, k);
   const anzahl = Math.round(k[g].d * k.ew / 1e5), aeltere = Math.round(anzahl * k[g].u / 100);
-  $("alter-text").textContent = `${aeltere ? `Rund ${zahl(aeltere)} von ${zahl(anzahl)}` : `Keiner der rund ${anzahl}`} ${WORT[g].viele}${aeltere ? "n" : ""} ${aeltere === 1 || !aeltere ? "ist" : "sind"} über 65. Bundesweit sind es ${zahl(daten.de[g].ue65)} %.`;
+  $("koepfe").hidden = zuKlein(k, g);
+  $("alter-text").textContent = zuKlein(k, g) ? `Im Kreis ${anzahl === 1 ? "arbeitet nur eine Kinderärztin oder ein Kinderarzt" : `arbeiten nur rund ${anzahl} ${WORT[g].viele}`}. Viele Familien fahren in den Nachbarkreis.` : `${aeltere ? `Rund ${zahl(aeltere)} von ${zahl(anzahl)}` : `Keiner der rund ${anzahl}`} ${WORT[g].viele}${aeltere ? "n" : ""} ${aeltere === 1 || !aeltere ? "ist" : "sind"} über 65. Bundesweit sind es ${zahl(daten.de[g].ue65)} %.`;
   const voll = Math.round(k[g].u / 5);
   $("koepfe").replaceChildren(...Array.from({ length: 20 }, (_, i) => { const s = svg("svg", { viewBox: "0 0 20 28", class: i < voll ? "alt" : "" }); s.append(svg("circle", { cx: 10, cy: 7, r: 5.5 }), svg("path", { d: "M1 27v-3a9 9 0 0 1 18 0v3z" })); return s; }));
 
@@ -166,6 +169,7 @@ function zeigeBereiche(g, k) {
   $("bereiche").replaceChildren(...naechste(bereiche, lat, lon).map(x => zeile({ name: x.b[0], grad: x.b[1], status: x.b[2], weit: x.km })));
 }
 function zeigeAusblick(g, k) {
+  if (k && zuKlein(k, g)) k = null;
   const d = (k ?? daten.de)[g].d, u = k ? k[g].u : daten.de[g].ue65, n = Number($("nachfolge").value), neu = kuenftigeDichte(d, u, n / 10);
   $("regler").hidden = !u;
   $("nachfolge-wert").textContent = n === 0 ? "niemand" : n === 10 ? "alle" : `${n} von 10`;
@@ -187,6 +191,7 @@ function zeigeRang(g) {
     b.addEventListener("click", () => { waehleKreis(daten.kreise.indexOf(k)); $("gebiet").scrollIntoView({ block: "center" }); });
     li.append(b); return li;
   }));
+  $("rang-hinweis").hidden = g === "ha";
   $("rangliste").setAttribute("aria-label", TITEL[mass](g));
 }
 
