@@ -143,7 +143,7 @@ function zeigeOrt(g, k) {
   zeichneVerlauf(g, k);
   const anzahl = Math.round(k[g].d * k.ew / 1e5), aeltere = Math.round(anzahl * k[g].u / 100);
   $("koepfe").hidden = zuKlein(k, g);
-  $("alter-text").textContent = zuKlein(k, g) ? `Im Kreis ${anzahl === 1 ? "arbeitet nur eine Kinderärztin oder ein Kinderarzt" : `arbeiten nur rund ${anzahl} ${WORT[g].viele}`}. Viele Familien fahren in den Nachbarkreis.` : `${aeltere ? `Rund ${zahl(aeltere)} von ${zahl(anzahl)}` : `Keiner der rund ${anzahl}`} ${WORT[g].viele}${aeltere ? "n" : ""} ${aeltere === 1 || !aeltere ? "ist" : "sind"} über 65. Bundesweit sind es ${zahl(daten.de[g].ue65)} %.`;
+  $("alter-text").textContent = zuKlein(k, g) ? `Im Kreis ${anzahl === 1 ? "arbeitet nur eine Kinderärztin oder ein Kinderarzt" : `arbeiten nur rund ${anzahl} ${WORT[g].viele}`}. Auch Praxen im Nachbarkreis kommen infrage.` : `${aeltere ? `Rund ${zahl(aeltere)} von ${zahl(anzahl)}` : `Keiner der rund ${anzahl}`} ${WORT[g].viele}${aeltere ? "n" : ""} ${aeltere === 1 || !aeltere ? "ist" : "sind"} über 65. Bundesweit sind es ${zahl(daten.de[g].ue65)} %.`;
   const voll = Math.round(k[g].u / 5);
   $("koepfe").replaceChildren(...Array.from({ length: 20 }, (_, i) => { const s = svg("svg", { viewBox: "0 0 20 28", class: i < voll ? "alt" : "" }); s.append(svg("circle", { cx: 10, cy: 7, r: 5.5 }), svg("path", { d: "M1 27v-3a9 9 0 0 1 18 0v3z" })); return s; }));
 
