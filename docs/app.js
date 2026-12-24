@@ -191,7 +191,9 @@ function zeigeRang(g) {
     b.addEventListener("click", () => { waehleKreis(daten.kreise.indexOf(k)); $("gebiet").scrollIntoView({ block: "center" }); });
     li.append(b); return li;
   }));
-  $("rang-hinweis").hidden = g === "ha";
+  const land = $("land").value, allein = land && $("rangliste").children.length === 1;
+  $("rang-hinweis").hidden = g === "ha" && !allein;
+  $("rang-hinweis").textContent = allein ? `${LAENDER[land]} zählt in der Statistik als ein einziger Kreis.` : "Oben stehen oft Landkreise, deren Praxen vor allem in der Stadt nebenan liegen.";
   $("rangliste").setAttribute("aria-label", TITEL[mass](g));
 }
 
@@ -233,7 +235,7 @@ try {
   }));
   $("stand").textContent = standText(daten.stand);
   $("warnung").hidden = !(quellen.some(q => q.rolle === "Hauptdaten" && zuAlt(q)) || ueberfaellig(werte.pruefenBis));
-  $("land").append(...Object.entries(LAENDER).filter(([id]) => daten.kreise.filter(k => k.id.startsWith(id)).length > 1).map(([id, n]) => Object.assign(el("option", n), { value: id })));
+  $("land").append(...Object.entries(LAENDER).sort((a, b) => a[1].localeCompare(b[1], "de")).map(([id, n]) => Object.assign(el("option", n), { value: id })));
   baueKarte();
   const lies = () => { const i = daten.kreise.findIndex(k => `#kreis-${k.id}` === location.hash); ort = i < 0 ? null : { name: daten.kreise[i].name, k: i, kreis: true }; $("ort").value = ort?.name ?? ""; };
   lies(); zeige();

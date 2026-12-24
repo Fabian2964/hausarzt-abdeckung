@@ -54,6 +54,19 @@ test("Keine Altersangaben bei weniger als zehn Ärzten", async ({ page }) => {
   await expect(page.locator("#alter-text")).not.toContainText("65");
   await expect(page.locator("#ausblick-text")).toContainText("In Deutschland");
 });
+test("Alle 16 Länder in der Rangliste, auch Hamburg und Berlin", async ({ page }) => {
+  await offen(page);
+  await expect(page.locator("#land option")).toHaveCount(17);
+  for (const land of ["Hamburg", "Berlin"]) {
+    await page.locator("#land").selectOption(land);
+    await expect(page.locator("#rangliste li")).toHaveCount(1);
+    await expect(page.locator("#rangliste")).toContainText(land);
+    await expect(page.locator("#rang-hinweis")).toContainText("einziger Kreis");
+  }
+  await page.locator("#land").selectOption("Bayern");
+  await expect(page.locator("#rangliste li")).toHaveCount(10);
+  await expect(page.locator("#rang-hinweis")).toBeHidden();
+});
 test("Regler: alle ersetzt ergibt den heutigen Wert", async ({ page }) => {
   await offen(page, "#kreis-05958");
   await page.locator("#nachfolge").fill("10");
