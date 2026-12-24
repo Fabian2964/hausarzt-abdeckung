@@ -19,11 +19,13 @@ jobs:
       - uses: actions/checkout@v5
       - uses: actions/setup-node@v5
         with: { node-version: 22, cache: npm }
+      - uses: actions/setup-python@v6
+        with: { python-version: "3.13" }
       - run: npm ci
+      - run: pip install -r werkzeuge/requirements.txt
       - name: Neue Daten holen
         if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
         run: |
-          pip install -r werkzeuge/requirements.txt
           python3 werkzeuge/laden.py
           python3 werkzeuge/bauen.py
           python3 werkzeuge/vergleichen.py
