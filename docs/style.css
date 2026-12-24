@@ -45,9 +45,9 @@ form>label{display:block;font-weight:600;margin-bottom:6px}
 .wahl.klein{margin:0 0 12px;font-size:16px}
 .ergebnis{margin-top:30px}
 .ergebnis h2{font-size:21px;letter-spacing:-.01em;margin:0}
-.gross{font-size:clamp(76px,12vw,124px);font-weight:750;line-height:1;letter-spacing:-.045em;margin:2px 0 6px;font-variant-numeric:tabular-nums}
+.gross{font-size:clamp(min(18vw,76px),12vw,124px);font-weight:750;line-height:1;letter-spacing:-.045em;margin:2px 0 6px;font-variant-numeric:tabular-nums}
 .ergebnis p{font-size:20px;margin-bottom:6px;text-wrap:balance}
-.ergebnis .gross{font-size:clamp(76px,12vw,124px)}
+.ergebnis .gross{font-size:clamp(min(18vw,76px),12vw,124px)}
 #urteil{color:var(--glut);font-weight:600}
 #landkarte{display:block;width:100%;max-height:min(72vh,600px)}
 #landkarte path{stroke:var(--tief);stroke-width:2.5}
