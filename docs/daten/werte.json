@@ -1,0 +1,35 @@
+{
+ "stand": "2026-12-24",
+ "pruefenBis": "2027-08-31",
+ "werte": {
+  "igesSitze": {
+   "wert": 12000,
+   "einheit": "unbesetzte Hausarztsitze 2040",
+   "quellen": [
+    "iges"
+   ]
+  },
+  "igesRueckgang": {
+   "wert": [
+    46,
+    48
+   ],
+   "einheit": "Prozent Rückgang der Hausarztdichte 2024 bis 2040",
+   "quellen": [
+    "iges"
+   ]
+  },
+  "igesKreise": {
+   "wert": [
+    "05958",
+    "05770",
+    "05774",
+    "05962"
+   ],
+   "einheit": "Hochsauerlandkreis, Minden-Lübbecke, Paderborn, Märkischer Kreis",
+   "quellen": [
+    "iges"
+   ]
+  }
+ }
+}

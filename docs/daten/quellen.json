@@ -1,0 +1,167 @@
+[
+ {
+  "id": "arztregister",
+  "name": "Kassenärztliche Bundesvereinigung: Regionale Verteilung der Ärzte, Bundesarztregister",
+  "url": "https://www.kbv.de/infothek/zahlen-und-fakten/gesundheitsdaten/aerzte-regionale-verteilung",
+  "rolle": "Hauptdaten",
+  "lizenz": {
+   "name": "Keine offene Lizenz, Einzelwerte mit Quellenangabe zitiert",
+   "url": "https://www.kbv.de/impressum",
+   "status": "prüfen"
+  },
+  "stand": "2025-12-31",
+  "abgerufen": "2026-12-24",
+  "rhythmus": "jährlich, im Sommer",
+  "hoechstalterMonate": 22
+ },
+ {
+  "id": "alter",
+  "name": "Kassenärztliche Bundesvereinigung: Alter der Ärzte, Bundesarztregister",
+  "url": "https://www.kbv.de/infothek/zahlen-und-fakten/gesundheitsdaten/alter-und-geschlecht",
+  "rolle": "Hauptdaten",
+  "lizenz": {
+   "name": "Keine offene Lizenz, Einzelwerte mit Quellenangabe zitiert",
+   "url": "https://www.kbv.de/impressum",
+   "status": "prüfen"
+  },
+  "stand": "2025-12-31",
+  "abgerufen": "2026-12-24",
+  "rhythmus": "jährlich, im Sommer",
+  "hoechstalterMonate": 22
+ },
+ {
+  "id": "bedarf",
+  "name": "Kassenärztliche Bundesvereinigung: Versorgungsgrade und Niederlassungsmöglichkeiten",
+  "url": "https://www.kbv.de/infothek/zahlen-und-fakten/gesundheitsdaten/bedarfsplanung-versorgungsgrade-niederlassungsmoeglichkeiten",
+  "rolle": "Hauptdaten",
+  "lizenz": {
+   "name": "Keine offene Lizenz, Einzelwerte mit Quellenangabe zitiert",
+   "url": "https://www.kbv.de/impressum",
+   "status": "prüfen"
+  },
+  "stand": "2025-12-31",
+  "abgerufen": "2026-12-24",
+  "rhythmus": "jährlich, im Sommer",
+  "hoechstalterMonate": 22
+ },
+ {
+  "id": "beschluesse",
+  "name": "Kassenärztliche Bundesvereinigung: Landesbeschlüsse über Unterversorgung",
+  "url": "https://www.kbv.de/infothek/zahlen-und-fakten/gesundheitsdaten/bedarfsplanung-landesbeschluesse-ueber-unterversorgung",
+  "rolle": "Hauptdaten",
+  "lizenz": {
+   "name": "Keine offene Lizenz, Einzelwerte mit Quellenangabe zitiert",
+   "url": "https://www.kbv.de/impressum",
+   "status": "prüfen"
+  },
+  "stand": "2025-12-31",
+  "abgerufen": "2026-12-24",
+  "rhythmus": "jährlich, im Sommer",
+  "hoechstalterMonate": 22
+ },
+ {
+  "id": "iges",
+  "name": "Iges-Institut für den Bosch Health Campus: Primärversorgung 2035+, zitiert nach Ärzteblatt",
+  "url": "https://www.aerzteblatt.de/news/prognose-rund-12000-freie-hausarztsitze-bis-2040-5e83a125-b6f8-4588-8c01-d1b36df8c0a6",
+  "rolle": "Ergänzung",
+  "lizenz": {
+   "name": "Einzelne Werte zitiert",
+   "url": "https://www.gesetze-im-internet.de/urhg/__51.html",
+   "status": "frei"
+  },
+  "stand": "2026-07-20",
+  "abgerufen": "2026-12-24",
+  "rhythmus": "unregelmäßig",
+  "hoechstalterMonate": 36
+ },
+ {
+  "id": "tss",
+  "name": "§ 75 SGB V: Aufgaben der Terminservicestellen",
+  "url": "https://www.gesetze-im-internet.de/sgb_5/__75.html",
+  "rolle": "Ergänzung",
+  "lizenz": {
+   "name": "Amtliches Werk, § 5 UrhG",
+   "url": "https://www.gesetze-im-internet.de/urhg/__5.html",
+   "status": "frei"
+  },
+  "stand": "2026-12",
+  "abgerufen": "2026-12-24",
+  "rhythmus": "bei Gesetzesänderung",
+  "hoechstalterMonate": 14
+ },
+ {
+  "id": "vz",
+  "name": "Verbraucherzentrale: Terminservicestelle 116117",
+  "url": "https://www.verbraucherzentrale.de/facharzttermin",
+  "rolle": "Ergänzung",
+  "lizenz": {
+   "name": "Sinngemäß zitiert",
+   "url": "https://www.gesetze-im-internet.de/urhg/__51.html",
+   "status": "frei"
+  },
+  "stand": "2024-10-01",
+  "abgerufen": "2026-12-24",
+  "rhythmus": "unregelmäßig",
+  "hoechstalterMonate": 36
+ },
+ {
+  "id": "arztwahl",
+  "name": "§ 76 SGB V: Freie Arztwahl",
+  "url": "https://www.gesetze-im-internet.de/sgb_5/__76.html",
+  "rolle": "Ergänzung",
+  "lizenz": {
+   "name": "Amtliches Werk, § 5 UrhG",
+   "url": "https://www.gesetze-im-internet.de/urhg/__5.html",
+   "status": "frei"
+  },
+  "stand": "2026-12",
+  "abgerufen": "2026-12-24",
+  "rhythmus": "bei Gesetzesänderung",
+  "hoechstalterMonate": 14
+ },
+ {
+  "id": "grenzen",
+  "name": "GeoBasis-DE / BKG: Kreisgrenzen, vereinfacht",
+  "url": "https://gdz.bkg.bund.de/index.php/default/open-data.html",
+  "rolle": "Ergänzung",
+  "lizenz": {
+   "name": "Datenlizenz Deutschland, Namensnennung 2.0, Daten verändert",
+   "url": "https://www.govdata.de/dl-de/by-2-0",
+   "status": "frei"
+  },
+  "stand": "2026-01-01",
+  "abgerufen": "2026-12-22",
+  "rhythmus": "jährlich",
+  "hoechstalterMonate": 30
+ },
+ {
+  "id": "gemeinden",
+  "name": "Statistisches Bundesamt: Gemeindeverzeichnis",
+  "url": "https://www.destatis.de/DE/Themen/Laender-Regionen/Regionales/Gemeindeverzeichnis/_inhalt.html",
+  "rolle": "Ergänzung",
+  "lizenz": {
+   "name": "Datenlizenz Deutschland, Namensnennung 2.0",
+   "url": "https://www.govdata.de/dl-de/by-2-0",
+   "status": "frei"
+  },
+  "stand": "2025-12-31",
+  "abgerufen": "2026-12-21",
+  "rhythmus": "jährlich",
+  "hoechstalterMonate": 30
+ },
+ {
+  "id": "plz",
+  "name": "Postleitzahlen: © OpenStreetMap-Mitwirkende, Einwohner aus dem Zensus 2022",
+  "url": "https://github.com/Fabian2964/adress-check",
+  "rolle": "Ergänzung",
+  "lizenz": {
+   "name": "Open Database License",
+   "url": "https://opendatacommons.org/licenses/odbl/1-0/",
+   "status": "frei"
+  },
+  "stand": "2026-12-21",
+  "abgerufen": "2026-12-23",
+  "rhythmus": "von Hand",
+  "hoechstalterMonate": 36
+ }
+]

@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta name="color-scheme" content="light dark">
+<title>Hausarzt-Check</title>
+<meta name="description" content="Ort eingeben und sehen, wie viele Menschen sich bei Ihnen einen Hausarzt teilen, wie alt die Ärzte sind und wie es weitergehen könnte.">
+<link rel="icon" href="symbol.svg">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="kopf">
+<div class="rahmen buehne">
+  <div class="links">
+    <h1>Finde ich hier noch einen Hausarzt?</h1>
+    <p class="vorspann">Ihr Ort im Vergleich mit allen 400 Kreisen.</p>
+    <p id="warnung" class="warnung" role="status" hidden>Diese Daten sind älter als vorgesehen. Bitte nutzen Sie das Ergebnis nur als Anhaltspunkt.</p>
+    <form id="form" autocomplete="off" novalidate>
+      <label for="ort">Ort oder Postleitzahl</label>
+      <div class="suche">
+        <input id="ort" type="text" role="combobox" aria-expanded="false" aria-controls="treffer" aria-autocomplete="list" enterkeyhint="search" spellcheck="false" placeholder="z. B. 59872 oder Gütersloh">
+        <button type="button" id="standort">Mein Standort</button>
+        <ul id="treffer" role="listbox" aria-label="Vorschläge" hidden></ul>
+      </div>
+      <p id="suche-status" role="status"></p>
+      <fieldset class="wahl">
+        <legend class="nur-vorlesen">Arztgruppe</legend>
+        <label><input type="radio" name="gruppe" value="ha" checked><span>Hausarzt</span></label>
+        <label><input type="radio" name="gruppe" value="ka"><span>Kinderarzt</span></label>
+      </fieldset>
+    </form>
+    <section class="ergebnis" aria-live="polite" aria-labelledby="gebiet">
+      <h2 id="gebiet">Deutschland</h2>
+      <p class="gross" id="wert">–</p>
+      <p id="erklaerung"></p>
+      <p id="urteil"></p>
+    </section>
+  </div>
+  <section class="rechts" aria-labelledby="karte-titel">
+    <h2 id="karte-titel" class="nur-vorlesen">Deutschlandkarte</h2>
+    <fieldset class="wahl klein" id="masswahl">
+      <legend class="nur-vorlesen">Was zeigt die Karte?</legend>
+      <label><input type="radio" name="mass" value="dichte" checked><span>Versorgung</span></label>
+      <label id="mass-alter"><input type="radio" name="mass" value="alter"><span>Über 65</span></label>
+      <label><input type="radio" name="mass" value="trend"><span>Seit 2015</span></label>
+    </fieldset>
+    <svg id="landkarte" aria-hidden="true"></svg>
+    <p id="kartenzeile">Je heller, desto knapper. Tippen Sie auf einen Kreis.</p>
+    <ul id="legende" class="legende"></ul>
+  </section>
+</div>
+</header>
+
+<main>
+<div class="rahmen paar" id="vor-ort" hidden>
+  <section aria-labelledby="vergleich-titel">
+    <h2 id="vergleich-titel"></h2>
+    <ul id="vergleich" class="balken"></ul>
+    <h3 id="nachbar-titel">Die Nachbarkreise</h3>
+    <ul id="nachbarn" class="balken"></ul>
+  </section>
+  <section aria-labelledby="verlauf-titel">
+    <h2 id="verlauf-titel"></h2>
+    <p id="verlauf-text" class="hinweis"></p>
+    <svg id="verlauf" role="img"></svg>
+    <p id="alter-text" class="fazit"></p>
+    <div id="koepfe" aria-hidden="true"></div>
+  </section>
+</div>
+
+<section class="ausblick" aria-labelledby="ausblick-titel">
+<div class="rahmen paar">
+  <div>
+    <h2 id="ausblick-titel">Was passiert, wenn die Älteren aufhören?</h2>
+    <p id="ausblick-text"></p>
+    <div id="regler"><label for="nachfolge">So viele finden eine Nachfolge: <output id="nachfolge-wert" for="nachfolge">5 von 10</output></label>
+    <input id="nachfolge" type="range" min="0" max="10" step="1" value="5">
+    <div class="enden"><span>niemand</span><span>alle</span></div></div>
+  </div>
+  <div aria-live="polite">
+    <p class="gross" id="kuenftig"></p>
+    <p id="kuenftig-text"></p>
+    <p class="hinweis">Ein Rechenbeispiel, keine Prognose.</p>
+    <p id="iges"></p>
+  </div>
+</div>
+</section>
+
+<section class="rahmen" id="bereiche-teil" aria-labelledby="bereiche-titel" hidden>
+  <h2 id="bereiche-titel"></h2>
+  <p id="bereiche-text"></p>
+  <ul id="bereiche"></ul>
+</section>
+
+<section class="rahmen" aria-labelledby="rang-titel">
+  <h2 id="rang-titel">Wo es am knappsten ist</h2>
+  <div class="filter">
+    <fieldset class="wahl hell">
+      <legend class="nur-vorlesen">Rangliste nach</legend>
+      <label><input type="radio" name="rang" value="dichte" checked><span>Wenigste Ärzte</span></label>
+      <label><input type="radio" name="rang" value="trend"><span>Größter Rückgang</span></label>
+      <label id="rang-alter"><input type="radio" name="rang" value="alter"><span>Älteste Ärzte</span></label>
+    </fieldset>
+    <label for="land" class="nur-vorlesen">Bundesland</label>
+    <select id="land"><option value="">Ganz Deutschland</option></select>
+  </div>
+  <ol id="rangliste"></ol>
+</section>
+
+<section class="rahmen" aria-labelledby="hilfe-titel">
+  <h2 id="hilfe-titel">So finden Sie eine Praxis</h2>
+  <ul class="tipps">
+    <li><h3>116 117 anrufen</h3><p>Die Terminservicestelle hilft gesetzlich Versicherten bei der Suche nach einem Hausarzt. Eine Überweisung brauchen Sie dafür nicht.</p><p><a href="https://www.116117.de/" rel="noopener">Zu 116117.de</a></p></li>
+    <li><h3>Über die Kreisgrenze schauen</h3><p>Sie dürfen Ihre Praxis frei wählen. Ein Nachbarort kann mehr Ärzte haben als Ihr eigener. Hausbesuche sind über weite Strecken aber oft nicht möglich.</p></li>
+    <li><h3>Früh suchen, nicht erst krank</h3><p>Fragen Sie nach einem Umzug bald nach. Wenn Ihr Arzt aufhört, fragen Sie, wer die Praxis übernimmt und was mit Ihrer Akte geschieht.</p></li>
+  </ul>
+  <p><button type="button" id="teilen">Link zum Ergebnis kopieren</button> <span id="teilen-status" role="status"></span></p>
+</section>
+
+<div class="rahmen">
+<details>
+  <summary>Methodik, Quellen und Grenzen</summary>
+  <p>Wir zeigen, wie viele Einwohner rechnerisch auf eine Ärztin oder einen Arzt mit Kassenzulassung oder Anstellung in einer Kassenpraxis kommen. Grundlage ist das Bundesarztregister, Stand <span id="stand"></span>. Gezählt werden Personen, nicht Arbeitszeit. Weil viele in Teilzeit arbeiten, ist die Versorgung knapper, als die Zahl vermuten lässt. Andere Statistiken nennen etwa 1.260 Einwohner je Hausarzt, weil sie anders abgrenzen.</p>
+  <p>Werte für Deutschland und die Länder berechnen wir aus den Kreisen, gewichtet nach Einwohnern. Die Quelle rundet die Arztdichte auf eine Nachkommastelle. Bei Kinderärzten sind die Zahlen je Kreis klein, ein einzelner Arzt kann den Wert stark verändern. Als Einwohner zählen dort alle Altersgruppen, nicht nur Kinder.</p>
+  <p>Der Versorgungsgrad vergleicht besetzte Sitze mit dem Soll der Bedarfsplanung. Ab 110 Prozent werden in der Regel keine neuen Sitze zugelassen. Bei Hausärzten gilt ein Bereich unter 75 Prozent als Zeichen für Unterversorgung, die förmliche Feststellung trifft der Landesausschuss. Welche Gemeinde zu welchem Bereich gehört, steht nicht in der Quelle. Wir zeigen deshalb die Bereiche, deren namensgebender Ort am nächsten liegt, gemessen als Luftlinie. Ihr Ort kann zu einem anderen Bereich gehören.</p>
+  <p>Kreisreformen: Für Göttingen beginnt der Verlauf 2019. Eisenach gehört seit 2021 zum Wartburgkreis. Hanau ist seit 2026 kreisfrei, die Daten für 2025 zählen die Stadt noch zum Main-Kinzig-Kreis.</p>
+  <p>Ob eine Praxis neue Patienten aufnimmt, zeigt keine dieser Statistiken. Ihre Eingaben bleiben auf Ihrem Gerät.</p>
+  <ul id="quellen"></ul>
+</details>
+</div>
+</main>
+<script type="module" src="app.js"></script>
+</body>
+</html>

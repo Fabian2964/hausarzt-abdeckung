@@ -1,0 +1,61 @@
+name: Prüfen und veröffentlichen
+on:
+  push:
+  workflow_dispatch:
+  schedule:
+    - cron: "17 5 3 * *" # monatlich: neue KBV-Daten holen und überfällige Werte melden
+permissions:
+  contents: read
+concurrency:
+  group: seite-${{ github.ref }}
+jobs:
+  pruefen:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    outputs:
+      stand: ${{ steps.sichern.outputs.stand }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - name: Neue Daten holen
+        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+        run: |
+          pip install -r werkzeuge/requirements.txt
+          python3 werkzeuge/laden.py
+          python3 werkzeuge/bauen.py
+          python3 werkzeuge/vergleichen.py
+      - run: npm test
+      - run: npx playwright install --with-deps chromium webkit
+      - run: npm run test:browser
+      - name: Geprüfte Daten sichern
+        id: sichern
+        run: |
+          if [ "$GITHUB_REF" = refs/heads/main ] && ! git diff --quiet -- docs/daten; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git commit -m "Neue KBV-Daten" -- docs/daten
+            git push
+          fi
+          echo "stand=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+  veroeffentlichen:
+    if: github.ref == 'refs/heads/main'
+    needs: pruefen
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.seite.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: ${{ needs.pruefen.outputs.stand }}
+      - uses: actions/upload-pages-artifact@v4
+        with: { path: docs }
+      - id: seite
+        uses: actions/deploy-pages@v4

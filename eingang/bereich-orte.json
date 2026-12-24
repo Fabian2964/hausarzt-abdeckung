@@ -1,0 +1,224 @@
+{
+ "01|MB Westerland": {
+  "orte": [
+   "Sylt"
+  ]
+ },
+ "01|MB Geesthacht_Schleswig H.": {
+  "orte": [
+   "Geesthacht"
+  ]
+ },
+ "03|Großburgwedel": {
+  "orte": [
+   "Burgwedel"
+  ]
+ },
+ "03|Harburg-Nord": {
+  "orte": [
+   "Seevetal"
+  ]
+ },
+ "03|Wittlage": {
+  "orte": [
+   "Bad Essen"
+  ]
+ },
+ "03|Bremerhaven": {
+  "orte": [
+   "Loxstedt"
+  ],
+  "name": "Bremerhaven, Umland in Niedersachsen"
+ },
+ "03|Bremerhaven-Nord": {
+  "orte": [
+   "Geestland"
+  ],
+  "name": "Bremerhaven-Nord, Umland in Niedersachsen"
+ },
+ "03|Ostfriesische Inseln": {
+  "orte": [
+   "Borkum",
+   "Juist",
+   "Norderney",
+   "Langeoog"
+  ]
+ },
+ "05|Halle/Westfalen": {
+  "orte": [
+   "Halle (Westf.)"
+  ],
+  "name": "Halle (Westfalen)"
+ },
+ "06|Giessen": {
+  "orte": [
+   "Gießen"
+  ],
+  "name": "Gießen"
+ },
+ "08|Lörrach/Weil": {
+  "orte": [
+   "Lörrach",
+   "Weil am Rhein"
+  ]
+ },
+ "07|Mosel/Ruwer/Hochwald": {
+  "orte": [
+   "Schweich",
+   "Konz"
+  ]
+ },
+ "07|Saarburg/Obermosel": {
+  "orte": [
+   "Saarburg"
+  ]
+ },
+ "07|Untermosel/Weißenthurm": {
+  "orte": [
+   "Weißenthurm"
+  ]
+ },
+ "07|Mainz Umland": {
+  "orte": [
+   "Nieder-Olm"
+  ]
+ },
+ "08|Ostalb 1 Aalen": {
+  "orte": [
+   "Aalen"
+  ],
+  "name": "Aalen (Ostalb)"
+ },
+ "08|Ostalb 2 Schw.Gmünd": {
+  "orte": [
+   "Schwäbisch Gmünd"
+  ],
+  "name": "Schwäbisch Gmünd (Ostalb)"
+ },
+ "08|Ostalb 3 Schwäb.Wald": {
+  "orte": [
+   "Gschwend"
+  ],
+  "name": "Schwäbischer Wald (Ostalb)"
+ },
+ "08|Ostalb 4 Ellwangen": {
+  "orte": [
+   "Ellwangen (Jagst)"
+  ],
+  "name": "Ellwangen (Ostalb)"
+ },
+ "08|Ostalb 5 Härtsfeld": {
+  "orte": [
+   "Neresheim"
+  ],
+  "name": "Härtsfeld (Ostalb)"
+ },
+ "09|Alzenau i. Unterfranken": {
+  "orte": [
+   "Alzenau"
+  ]
+ },
+ "09|Neumarkt i.d. Oberpfalz": {
+  "orte": [
+   "Neumarkt i.d.OPf."
+  ]
+ },
+ "09|Kötzting": {
+  "orte": [
+   "Bad Kötzting"
+  ],
+  "name": "Bad Kötzting"
+ },
+ "09|Spessart": {
+  "orte": [
+   "Heigenbrücken"
+  ]
+ },
+ "09|Weiden i.d.Oberpfalz": {
+  "orte": [
+   "Weiden i.d.OPf."
+  ]
+ },
+ "10|Neunkirchen/Saar": {
+  "orte": [
+   "Neunkirchen"
+  ],
+  "name": "Neunkirchen (Saar)"
+ },
+ "10|Homburg/Saar": {
+  "orte": [
+   "Homburg"
+  ],
+  "name": "Homburg (Saar)"
+ },
+ "11|Berlin Sp St Ch Re Pa Mi Fr Te Ne PB I\r": {
+  "orte": [
+   "Berlin"
+  ],
+  "name": "Berlin I (Mitte, Westen, Pankow, Friedrichshain-Kreuzberg, Neukölln)"
+ },
+ "11|Berlin MH Li PB II\r": {
+  "orte": [
+   "Berlin"
+  ],
+  "name": "Berlin II (Marzahn-Hellersdorf, Lichtenberg)"
+ },
+ "11|Berlin TK PB III": {
+  "orte": [
+   "Berlin"
+  ],
+  "name": "Berlin III (Treptow-Köpenick)"
+ },
+ "12|Belzig": {
+  "orte": [
+   "Bad Belzig"
+  ],
+  "name": "Bad Belzig"
+ },
+ "14|Aue": {
+  "orte": [
+   "Aue-Bad Schlema"
+  ]
+ },
+ "14|Frankenberg-Hainichen": {
+  "orte": [
+   "Frankenberg/Sa.",
+   "Hainichen"
+  ]
+ },
+ "15|Weissenfels": {
+  "orte": [
+   "Weißenfels"
+  ],
+  "name": "Weißenfels"
+ },
+ "15|Stassfurt": {
+  "orte": [
+   "Staßfurt"
+  ],
+  "name": "Staßfurt"
+ },
+ "16|Heiligenstadt": {
+  "orte": [
+   "Heilbad Heiligenstadt"
+  ]
+ },
+ "01|MB Reinbek/Glinde/Wentorf": {
+  "orte": [
+   "Reinbek",
+   "Glinde",
+   "Wentorf bei Hamburg"
+  ]
+ },
+ "12|Fürstenwalde/Spree": {
+  "orte": [
+   "Fürstenwalde/Spree"
+  ]
+ },
+ "14|Oelsnitz": {
+  "orte": [
+   "Oelsnitz/Vogtl."
+  ],
+  "name": "Oelsnitz (Vogtland)"
+ }
+}
