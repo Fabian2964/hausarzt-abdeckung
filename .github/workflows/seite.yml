@@ -2,8 +2,6 @@ name: Prüfen und veröffentlichen
 on:
   push:
   workflow_dispatch:
-  schedule:
-    - cron: "17 5 3 * *" # monatlich: neue KBV-Daten holen und überfällige Werte melden
 permissions:
   contents: read
 concurrency:
